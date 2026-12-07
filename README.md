@@ -1,66 +1,79 @@
-# Bike Rentals Dashboard
+# Bike Sharing Demand — Exploratory Data Analysis & Interactive Dashboard
 
-## 📌 Overview
-This dashboard provides insights into bike rental trends using historical data. It helps businesses optimize resources and improve service availability. The dashboard aims to answer the following key business questions:
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-Interactive%20Dashboard-FF4B4B?logo=streamlit&logoColor=white)
 
-1. **Is bike usage higher on weekdays compared to weekends?**
-2. **What are the seasonal patterns of bike rentals? Is there a peak season?**
-3. **How can we predict bike rental numbers based on weather and time factors?**
+> **Live Dashboard:** [faturohmanw23.streamlit.app](https://faturohmanw23.streamlit.app/)
 
-## 🚀 Features
-- **Date & Weather Filters**: Users can filter data by date range and weather conditions (at least one must be selected).
-- **Data Visualizations**: Various charts to analyze bike rental patterns based on weekdays, seasons, and weather impact.
-- **Clustering Analysis**: Groups rental intensity into three categories (Low, Medium, High) to identify patterns.
-- **Conclusion Section**: Summarizes key findings from the data analysis.
-- **About & Source Information**: Provides details about the dataset and the purpose of the dashboard.
+## Overview
+An end-to-end **Data Analytics & Business Intelligence** project analyzing historical bike-sharing demand patterns. Built to help mobility operators optimize fleet allocation, staffing, and maintenance schedules based on temporal, seasonal, and weather drivers.
 
-## 📊 Tabs
-### **1. Overview**
-- Dashboard purpose
-- About section
-- Dataset source ([Bike Sharing Dataset](https://www.kaggle.com/c/bike-sharing-demand/data))
+### Business Questions Answered
+1. **Workday vs. Weekend Behavior:** Is bike utilization higher on working days compared to weekends/holidays?
+2. **Seasonality:** Which seasons drive peak demand and require maximum fleet availability?
+3. **Weather & Time Sensitivity:** How do weather conditions and commuting hours impact rental volume?
+4. **Demand Segmentation:** How can daily rental intensity be clustered into actionable usage tiers (*Low*, *Medium*, *High*)?
 
-### **2. Visualization**
-- **Weekday vs Weekend Rentals**: Bar chart comparing bike rentals on workdays and weekends.
-- **Seasonal Rental Trends**: Analyzes bike rentals across different seasons.
-- **Weather Impact on Rentals**: Explores how weather conditions affect bike rental activity.
+---
 
-### **3. Clustering**
-- Groups bike rental data into three categories: **Low**, **Medium**, and **High** usage days.
-- Helps identify patterns related to rental demand intensity.
+## Key Insights & Business Recommendations
 
-### **4. Conclusion**
-- Summary of key findings from the data.
-- Insights into how bike rentals vary based on time, weather, and seasons.
+| Finding | Actionable Business Recommendation |
+| :--- | :--- |
+| **Higher Workday Utilization & Commute Peaks** (morning & evening rush hours) | Prioritize bike rebalancing at transit hubs and business districts before 07:00 and 16:30 on weekdays. |
+| **Fall Season Peak Demand** | Schedule major fleet expansion and preventive maintenance *prior* to Fall to maximize uptime during peak revenue months. |
+| **Strong Weather Sensitivity** (clear weather drives peak volume; rain/snow sharply reduces usage) | Shift routine fleet maintenance and battery/bike servicing to forecasted rainy/low-demand days to minimize lost rentals. |
+| **Lower Weekend Baseline** | Introduce leisure-focused weekend passes or tourist route promotions to lift off-peak fleet utilization. |
 
-## 🛠️ Technologies Used
-- **Python** (Pandas, Matplotlib, Seaborn, NumPy)
-- **Streamlit** (for building the interactive dashboard)
+---
 
-## 🔧 How to Run the Application
+## Dashboard Features
 
-1. **Requirements**
-   - Python 3.10 or later.
-   - Streamlit and other required libraries.
-   
-2. **Install Dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
+- **Interactive Filters:** Filter trends dynamically by date range and weather conditions.
+- **4 Analytical Views:**
+  1. **Overview** — Project scope, KPIs, and dataset context ([Bike Sharing Dataset](https://www.kaggle.com/c/bike-sharing-demand/data)).
+  2. **Visualization** — Workday vs. weekend comparisons, seasonal trends, and weather impact charts.
+  3. **Clustering** — Demand intensity segmentation into **Low**, **Medium**, and **High** usage days.
+  4. **Conclusion** — Executive summary of key findings for decision-makers.
 
-3. **Run the Application**
-   ```bash
-   streamlit run dashboard.py
-   ```
+---
 
-4. **Access the Dashboard**
-   Once the command is executed, open your browser and visit **http://localhost:8501/** or go to [here](https://faturohmanw23.streamlit.app/).
+## Project Structure
 
-## 🎯 Key Insights
-- **Workday rentals** are generally **higher** than weekend rentals.
-- **Fall season** has the highest rental activity, possibly due to favorable weather.
-- **Clear weather** leads to **higher rentals**, while bad weather (rain/snow) reduces usage.
-- **Peak rental hours** are during commuting times (morning & evening).
+```text
+EDA_Bike_Explanatory/
+├── Bike_Sharing_Dataset.ipynb   # Full EDA notebook (cleaning, statistical analysis, clustering)
+├── dashboard/
+│   └── dashboard.py             # Streamlit interactive dashboard application
+├── data/                        # Historical bike-sharing dataset
+├── requirements.txt             # Python dependencies
+├── url.txt                      # Deployed Streamlit Cloud URL
+└── README.md                    # Project documentation
+```
 
-This dashboard is designed to help businesses and policymakers make data-driven decisions regarding bike rental services.
+---
 
+## Tech Stack
+
+- **Data Analysis:** Python, Pandas, NumPy
+- **Visualization:** Matplotlib, Seaborn
+- **BI / Web App:** Streamlit
+
+---
+
+## Run Locally
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/CrxTan/EDA_Bike_Explanatory.git
+cd EDA_Bike_Explanatory
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Launch the Streamlit dashboard
+streamlit run dashboard/dashboard.py
+```
+
+Open **http://localhost:8501** in your browser, or view the live deployment at **[faturohmanw23.streamlit.app](https://faturohmanw23.streamlit.app/)**.
